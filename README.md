@@ -1,37 +1,34 @@
 # Directory
 
 > This project hosts links and descriptions of software projects I've created <br/>
-> [Live - Ryan's Website Directory](https://directory.ryan-brock.com/)
+> [Live - Directory](https://directory.ryan-brock.com/)
 
-Screenshots:
 ![preview](/screenshots/main.png)
-![expanded preview](/screenshots/expanded.png)
-![professional preview](/screenshots/professional.png)
 
 ---
 
-## 📚 Table of Contents
+## Table of Contents
 
-- [What's My Purpose?](#-whats-my-purpose)
-- [How to Use](#-how-to-use)
-- [Technologies](#-technologies)
-- [Getting Started (Local Setup)](#-getting-started-local-setup)
+- [What's My Purpose?](#whats-my-purpose)
+- [How to Use](#how-to-use)
+- [Technologies](#technologies)
+- [Getting Started (Local Setup)](#getting-started-local-setup)
   - [Run Locally](#run-locally)
   - [Test](#test)
-  - [GitHub Hooks](#github-hooks)
+  - [GitHub Actions](#github-actions)
   - [Build](#build)
   - [Deploy](#deploy)
-- [How to Contribute](#-how-to-contribute)
+- [How to Contribute](#how-to-contribute)
 
 ---
 
-## 🧠 What's My Purpose?
+## What's My Purpose?
 
 This is a prerendered single-page angular frontend created to host links and descriptions to the other software creations I've made. It was inspired by zuul - which is a backend directory for microservice management
 
 ---
 
-## 🚦 How to Use
+## How to Use
 
 - `Social Banner` - At the top is a social banner containing buttons that link to my Github, LinkedIn, and BuyMeACoffee
 - `Project Slider` - This slider swaps between `Personal` and `Professional` projects
@@ -41,13 +38,12 @@ This is a prerendered single-page angular frontend created to host links and des
     - Description - must click to expand/see
 
 Screenshots:
-![preview](/screenshots/main.png)
 ![expanded preview](/screenshots/expanded.png)
 ![professional preview](/screenshots/professional.png)
 
 ---
 
-## 🛠 Technologies
+## Technologies
 
 - Framework: `Angular 22`
 - Language: `TypeScript 6`
@@ -57,12 +53,10 @@ Screenshots:
 
 ---
 
-## 🚀 Getting Started (Local Setup)
+## Getting Started (Local Setup)
 
-* Install [node](https://nodejs.org/en) - v24 (see `.nvmrc`)
-* Clone [repo](https://github.com/rbrock44/directory)
-
----
+- Install [Node](https://nodejs.org/en) 24 (pinned in `.nvmrc`)
+- Clone the [repo](https://github.com/rbrock44/directory)
 
 ### Run Locally
 
@@ -71,38 +65,37 @@ npm install
 npm start
 ```
 
----
+Opens at `http://localhost:4200`.
 
 ### Test
 
-- Unit
-    - `ng test` || `npm run test`
+```
+npm test
+```
 
----
+Unit tests run with Karma.
 
-### Github Hooks
+### GitHub Actions
 
-- Build
-    - Trigger: On Push to `master`
-    - Action(s): Runs tests, builds application, then kicks off gh page action to deploy build output
-
----
+- `deploy.yml`
+    - Trigger: push to `master`
+    - Steps: installs dependencies, runs unit tests (`ng test --watch=false --browsers=ChromeHeadless`), builds with `npm run deploy`, adds the `CNAME`, publishes `dist/directory/browser` to GitHub Pages
 
 ### Build
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+```
+npm run build
+```
 
----
+Output goes to `dist/directory/`.
 
 ### Deploy
 
-Deploys run in CI on push to `master` (see `.github/workflows/deploy.yml`). `npm run deploy` runs the same build locally
+Pushing to `master` deploys through GitHub Actions.
 
 ---
 
-## 🤝 How to Contribute
+## How to Contribute
 
 Found a typo or a small, obvious fix? Open a PR directly.
 Want to change behavior or add something bigger? Open an issue first so we can talk it through before you put in the work.
-
----
