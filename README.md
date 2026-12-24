@@ -47,7 +47,7 @@ Screenshots:
 
 - Framework: `Angular 22`
 - Language: `TypeScript 6`
-- Testing: `Karma 6`
+- Testing: `Vitest 5`
 - Runtime: `Node 24`
 - Deployment: `GitHub Pages`
 
@@ -73,13 +73,13 @@ Opens at `http://localhost:4200`.
 npm test
 ```
 
-Unit tests run with Karma.
+Unit tests run with Vitest.
 
 ### GitHub Actions
 
 - `deploy.yml`
     - Trigger: push to `master`
-    - Steps: installs dependencies, runs unit tests (`ng test --watch=false --browsers=ChromeHeadless`), builds with `npm run deploy`, adds the `CNAME`, publishes `dist/directory/browser` to GitHub Pages
+    - Steps: installs dependencies, runs unit tests (`ng test --watch=false`), builds with `npm run deploy`, adds the `CNAME`, publishes `dist/directory/browser` to GitHub Pages
 
 ### Build
 

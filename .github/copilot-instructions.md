@@ -7,7 +7,7 @@ so the one page is prerendered to `index.html` and served from GitHub Pages at `
 
 - Install: `npm ci` (Node version in `.nvmrc`)
 - Dev server: `npm start` (port 4200)
-- Test all: `npm test` (Karma + Jasmine), or `npx ng test --watch=false --browsers=ChromeHeadless` as CI runs it
+- Test all: `npm test` (Vitest in jsdom), or `npx ng test --watch=false` as CI runs it
 - Build: `npm run deploy` — `ng build --base-href=/`, prerenders the page. Output in `dist/directory/browser/`
 - Deploy: CI only, `.github/workflows/deploy.yml` on push to `master` (tests, build, `peaceiris/actions-gh-pages`).
   `public/CNAME` is copied into the build output, so there is no separate CNAME step
